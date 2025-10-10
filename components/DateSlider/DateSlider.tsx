@@ -2,22 +2,37 @@
 import React, { useState } from 'react'
 import Slider from '../Slider/Slider'
 import styles from './DateSlider.module.css'
+import { format } from 'date-fns';
 
 interface DayItem {
-  date: string;
+  date: Date;
 }
 
-export default function DateSlider({ days }: { days: DayItem[] }) {
-    const [activeIndex, setActiveIndex] = useState(0);
+interface DateSliderProps {
+  days: DayItem[];
+  selectedDate: Date | null;
+  onSelectDate: (date: Date) => void;
+}
+
+export default function DateSlider({ 
+  days,
+  selectedDate,
+  onSelectDate 
+}: DateSliderProps) {
+  const activeIndex = selectedDate 
+    ? days.findIndex(
+        (d) => d.date.toDateString() === selectedDate.toDateString()
+      )
+    : -1;
 
   return (
     <Slider 
         items={days}
         activeIndex={activeIndex}
-        onChange={setActiveIndex}
+        onChange={(index) => onSelectDate(days[index].date)}
         renderItem={(day, isActive) => {
-            const dayNumber = day.date.toLocaleDateString('en-US', { day: '2-digit' });
-            const weekdayName = day.date.toLocaleDateString('en-US', { weekday: 'short' });
+            const dayNumber = format(day.date, "d")
+            const weekdayName = format(day.date, "EEE");
 
             return (
                 <div

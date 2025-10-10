@@ -30,9 +30,3 @@
   background-color: #DADBE8;
   cursor: not-allowed;
 }
-
-@media (min-width: 768px) {
-  .button {
-    margin: 106px auto 0;
-  }
-}

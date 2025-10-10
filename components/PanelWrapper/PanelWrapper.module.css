@@ -22,6 +22,7 @@
     .panelWrapper {
         padding: 40px 24px;
         max-width: 568px;
+        min-height: 620px;
         gap: 40px;
         border-radius: 16px;
         box-shadow: 0 20px 52px 0 rgba(0, 0, 0, 0.25);
