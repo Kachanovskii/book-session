@@ -1,7 +1,9 @@
 "use client";
+
 import React, { useEffect, useRef, useState } from 'react';
 import styles from "./Slider.module.css";
 import Arrow from '../icons/Arrow'
+import clsx from 'clsx';
 
 interface HorizontalSliderProps<T> {
  items?: T[];
@@ -64,39 +66,39 @@ export default function Slider<T>({
             el.removeEventListener('scroll', handleScroll);
             window.removeEventListener('resize', handleResize);
         };
-    }, [items, children]);
+    }, [items]);
 
   return (
     <div className={`${className} ${styles.slider}`}>
-        <div>
-            <button 
-                type="button"
-                onClick={() => scrollBy("left")}
-                className={`${styles.arrow} ${styles.arrowLeft} ${!hasOverflow ? styles.hidden : ''}`}
-                aria-label="Scroll left"
-                disabled={!canScrollLeft}
-            >
-                <Arrow direction="left" />
-            </button>
-            <div ref={containerRef} className={styles.track}>
-                {children
-                    ? children
-                    : items?.map((item, idx) => (
-                        <div key={idx} onClick={() => onChange?.(idx)}>
-                        {renderItem!(item, activeIndex === idx, idx)}
-                        </div>
-                ))}
-            </div>
-            <button 
-                type="button"
-                onClick={() => scrollBy("right")}
-                className={`${styles.arrow} ${styles.arrowRight} ${!hasOverflow ? styles.hidden : ''}`}
-                aria-label="Scroll right"
-                disabled={!canScrollRight}
-            >
-                <Arrow />
-            </button>
+        <button 
+            type="button"
+            onClick={() => scrollBy("left")}
+            className={clsx(styles.arrow, styles.arrowLeft, {[styles.hidden]: !hasOverflow,})}
+            aria-label="Scroll left"
+            disabled={!canScrollLeft}
+        >
+            <Arrow direction="left" />
+        </button>
+        <div ref={containerRef} className={styles.track}>
+            {children
+                ? children
+                : items?.map((item, idx) => (
+                    <div key={idx} onClick={() => onChange?.(idx)}>
+                        {renderItem
+                            ? renderItem(item, activeIndex === idx, idx)
+                            : <div>{String(item)}</div>}
+                    </div>
+            ))}
         </div>
+        <button 
+            type="button"
+            onClick={() => scrollBy("right")}
+            className={clsx(styles.arrow, styles.arrowRight, {[styles.hidden]: !hasOverflow,})}
+            aria-label="Scroll right"
+            disabled={!canScrollRight}
+        >
+            <Arrow />
+        </button>
     </div>
   )
 }

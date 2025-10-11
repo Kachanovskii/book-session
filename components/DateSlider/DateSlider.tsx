@@ -24,18 +24,17 @@ export default function DateSlider({
   selectedDate,
   onSelectDate 
 }: DateSliderProps) {
-    const monthSections: MonthSection[] = useMemo(() => {
-      const sections: MonthSection[] = [];
-      days.forEach((day) => {
+    const monthSections = useMemo(() => {
+      return days.reduce<MonthSection[]>((acc, day) => {
         const monthName = format(day.date, "MMM");
-        const existing = sections.find((s) => s.month === monthName);
-        if (existing) {
-          existing.days.push(day);
+        const section = acc.find((s) => s.month === monthName);
+        if (section) {
+          section.days.push(day);
         } else {
-          sections.push({ month: monthName, days: [day] });
+          acc.push({ month: monthName, days: [day] });
         }
-      });
-      return sections;
+        return acc;
+      }, []);
     }, [days]);
 
   return (
