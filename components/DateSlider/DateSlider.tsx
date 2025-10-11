@@ -3,21 +3,7 @@ import React, { useMemo } from 'react'
 import Slider from '../Slider/Slider'
 import styles from './DateSlider.module.css'
 import { format } from 'date-fns';
-
-interface DayItem {
-  date: Date;
-}
-
-interface MonthSection {
-  month: string;
-  days: DayItem[];
-}
-
-interface DateSliderProps {
-  days: DayItem[];
-  selectedDate: Date | null;
-  onSelectDate: (date: Date) => void;
-}
+import { DateSliderProps, MonthSection } from '@/types';
 
 export default function DateSlider({ 
   days,

@@ -1,11 +1,7 @@
 import React from 'react'
 import styles from "./Arrow.module.css";
 import clsx from 'clsx';
-
-interface ArrowProps extends React.SVGProps<SVGSVGElement> {
-  direction?: "up" | "right" | "down" | "left";
-  size?: number;
-}
+import { ArrowProps } from '@/types';
 
 export default function Arrow({
   direction = "right",

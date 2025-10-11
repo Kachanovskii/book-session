@@ -4,16 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import styles from "./Slider.module.css";
 import Arrow from '../icons/Arrow'
 import clsx from 'clsx';
-
-interface HorizontalSliderProps<T> {
- items?: T[];
-  activeIndex?: number;
-  onChange?: (index: number) => void;
-  renderItem?: (item: T, isActive: boolean, index: number) => React.ReactNode;
-  className?: string;
-  scrollStep?: number; 
-  children?: React.ReactNode;
-}
+import { SliderProps } from '@/types';
 
 export default function Slider<T>({
   items,
@@ -23,7 +14,7 @@ export default function Slider<T>({
   children,
   scrollStep = 0.6,
   className = "",
-}: HorizontalSliderProps<T>) {
+}: SliderProps<T>) {
     const containerRef = useRef<HTMLDivElement>(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const [canScrollRight, setCanScrollRight] = useState(false);

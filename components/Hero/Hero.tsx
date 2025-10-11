@@ -1,13 +1,7 @@
 import Image from 'next/image'
 import React from 'react'
 import styles from './Hero.module.css'
-
-interface HeroProps {
-  title: string;
-  subtitle?: string;
-  duration?: string;
-  imageSrc: string;
-}
+import { HeroProps } from '@/types'
 
 export default function Hero({
     title,

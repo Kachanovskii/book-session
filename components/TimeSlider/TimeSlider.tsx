@@ -2,12 +2,7 @@
 import React, { useMemo } from 'react'
 import Slider from '../Slider/Slider';
 import styles from './TimeSlider.module.css'
-
-interface TimeSliderProps {
-  times: string[];
-  selectedTime: string | null;
-  onSelectTime: (time: string) => void;
-}
+import { TimeSliderProps } from '@/types';
 
 export default function TimeSlider({ 
   times,
