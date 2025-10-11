@@ -27,7 +27,7 @@ export default function DateSlider({
     const monthSections: MonthSection[] = useMemo(() => {
       const sections: MonthSection[] = [];
       days.forEach((day) => {
-        const monthName = format(day.date, "MMMM yyyy");
+        const monthName = format(day.date, "MMM");
         const existing = sections.find((s) => s.month === monthName);
         if (existing) {
           existing.days.push(day);
@@ -39,7 +39,7 @@ export default function DateSlider({
     }, [days]);
 
   return (
-    <Slider>
+    <Slider className={styles.dateSlider}>
       {monthSections.map((section) => (
         <div key={section.month} className={styles.monthSection}>
           <div className={styles.monthHeader}>{section.month}</div>

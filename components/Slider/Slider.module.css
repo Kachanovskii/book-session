@@ -17,7 +17,7 @@
 
 .arrow {
     position: absolute;
-    top: 50%;
+    top: var(--slider-arrow-top, 50%);
     width: 24px;
     height: 24px;
     display: flex;
@@ -26,10 +26,12 @@
     cursor: pointer;
     background-color: var(--color-light);
     transform: translateY(-50%);
+    transition-duration: 0.2s;
     z-index: 10;
 }
 
 .arrow:disabled {
+    cursor: default;
     color: #C0C1D1;
 }
 
@@ -39,6 +41,11 @@
 
 .arrowRight {
     right: 0;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (max-width: 767px) {

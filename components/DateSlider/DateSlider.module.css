@@ -1,3 +1,7 @@
+.dateSlider {
+    --slider-arrow-top: 63%;
+}
+
 .monthSection {
     position: relative;
     display: flex;
