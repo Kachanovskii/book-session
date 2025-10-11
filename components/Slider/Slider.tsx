@@ -4,11 +4,13 @@ import styles from "./Slider.module.css";
 import Arrow from '../icons/Arrow'
 
 interface HorizontalSliderProps<T> {
-  items: T[];
-  activeIndex: number;
-  onChange: (index: number) => void;
-  renderItem: (item: T, isActive: boolean, index: number) => React.ReactNode;
+ items?: T[];
+  activeIndex?: number;
+  onChange?: (index: number) => void;
+  renderItem?: (item: T, isActive: boolean, index: number) => React.ReactNode;
   className?: string;
+  scrollStep?: number; 
+  children?: React.ReactNode;
 }
 
 export default function Slider<T>({
@@ -16,6 +18,8 @@ export default function Slider<T>({
   activeIndex,
   onChange,
   renderItem,
+  children,
+  scrollStep = 0.6,
   className = "",
 }: HorizontalSliderProps<T>) {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -43,10 +47,12 @@ export default function Slider<T>({
                 <Arrow direction="left" />
             </button>
             <div ref={containerRef} className={styles.track}>
-                {items.map((item, idx) => (
-                    <div key={idx} onClick={() => onChange(idx)}>
-                        {renderItem(item, activeIndex === idx, idx)}
-                    </div>
+                {children
+                    ? children
+                    : items?.map((item, idx) => (
+                        <div key={idx} onClick={() => onChange?.(idx)}>
+                        {renderItem!(item, activeIndex === idx, idx)}
+                        </div>
                 ))}
             </div>
             <button 

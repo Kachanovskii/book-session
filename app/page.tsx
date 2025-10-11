@@ -6,7 +6,7 @@ import Hero from "@/components/Hero/Hero";
 import Info from "@/components/Info/Info";
 import PanelWrapper from "@/components/PanelWrapper/PanelWrapper";
 import TimeSlider from "@/components/TimeSlider/TimeSlider";
-import { addDays, format, isBefore, isToday, parse } from "date-fns";
+import { addDays, eachMinuteOfInterval, endOfDay, format, isBefore, isToday, parse, startOfDay } from "date-fns";
 import { useMemo, useState } from "react";
 
 export default function Home() {
@@ -22,26 +22,38 @@ export default function Home() {
     [today]
   );
 
+  // const months = useMemo(() => {
+  //   const grouped = days.reduce((acc, day) => {
+  //     const monthKey = format(day.date, "LLL");
+  //     const existing = acc.find((m) => m.month === monthKey);
+
+  //     if (existing) {
+  //       existing.days.push(day);
+  //     } else {
+  //       acc.push({ month: monthKey, days: [day] });
+  //     }
+
+  //     return acc;
+  //   }, [] as { month: string; days: { date: Date }[] }[]);
+
+  //   return grouped;
+  // }, [days]);
+
   const times = useMemo(() => {
     if (!selectedDate) return [];
-
-    const start = new Date(selectedDate);
-    start.setHours(0, 0, 0, 0);
-
-    const end = new Date(selectedDate);
-    end.setHours(23, 59, 59, 999);
-
+  
     const now = new Date();
 
-    const result: string[] = [];
+    const intervals = eachMinuteOfInterval(
+      { start: startOfDay(selectedDate), end: endOfDay(selectedDate) },
+      { step: 15 }
+    );
 
-    for (let t = new Date(start); t <= end; t.setMinutes(t.getMinutes() + 15)) {
-      if (isToday(selectedDate) && isBefore(t, now)) continue;
+    const available = isToday(selectedDate)
+      ? intervals.filter((t) => !isBefore(t, now))
+      : intervals;
 
-      result.push(format(t, "h:mm a"));
-    }
-
-    return result;
+    return available.map((t) => format(t, "h:mm a"));
   }, [selectedDate])
 
   const isConfirmDisabled = !selectedDate || !selectedTime;

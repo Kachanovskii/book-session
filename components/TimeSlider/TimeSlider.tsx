@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react'
+import React, { useMemo } from 'react'
 import Slider from '../Slider/Slider';
 import styles from './TimeSlider.module.css'
 
@@ -14,9 +14,10 @@ export default function TimeSlider({
   selectedTime,
   onSelectTime, 
 }: TimeSliderProps) {
-  const activeIndex = selectedTime
-    ? times.findIndex((t) => t === selectedTime)
-    : -1;
+  const activeIndex = useMemo(
+    () => (selectedTime ? times.findIndex((t) => t === selectedTime) : -1),
+    [times, selectedTime]
+  );
 
   return (
     <Slider
@@ -28,6 +29,7 @@ export default function TimeSlider({
               {time}
             </div>
         )}
+        scrollStep={0.6} 
     />
   )
 }
