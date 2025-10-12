@@ -1,27 +1,25 @@
-"use client";
-import React, { useMemo } from 'react'
-import Slider from '../Slider/Slider'
-import styles from './DateSlider.module.css'
+'use client';
+
+import React, { useMemo } from 'react';
 import { format } from 'date-fns';
 import { DateSliderProps, MonthSection } from '@/types';
+import Slider from '../Slider/Slider';
+import styles from './DateSlider.module.css';
 
-export default function DateSlider({ 
-  days,
-  selectedDate,
-  onSelectDate 
-}: DateSliderProps) {
-    const monthSections = useMemo(() => {
-      return days.reduce<MonthSection[]>((acc, day) => {
-        const monthName = format(day.date, "MMM");
-        const section = acc.find((s) => s.month === monthName);
-        if (section) {
-          section.days.push(day);
-        } else {
-          acc.push({ month: monthName, days: [day] });
-        }
-        return acc;
-      }, []);
-    }, [days]);
+export default function DateSlider({ days, selectedDate, onSelectDate }: DateSliderProps) {
+  const monthSections = useMemo(
+    () => days.reduce<MonthSection[]>((acc, day) => {
+      const monthName = format(day.date, 'MMM');
+      const section = acc.find((s) => s.month === monthName);
+      if (section) {
+        section.days.push(day);
+      } else {
+        acc.push({ month: monthName, days: [day] });
+      }
+      return acc;
+    }, []),
+    [days],
+  );
 
   return (
     <Slider className={styles.dateSlider}>
@@ -30,23 +28,22 @@ export default function DateSlider({
           <div className={styles.monthHeader}>{section.month}</div>
           <div className={styles.days}>
             {section.days.map((day) => {
-              const isActiveDay =
-                selectedDate &&
-                day.date.toDateString() === selectedDate.toDateString();
+              const isActiveDay = selectedDate
+                && day.date.toDateString() === selectedDate.toDateString();
               return (
                 <div
                   key={day.date.toISOString()}
-                  className={`${styles.item} ${isActiveDay ? styles.active : ""}`}
+                  className={`${styles.item} ${isActiveDay ? styles.active : ''}`}
                   onClick={() => onSelectDate(day.date)}
                 >
-                  <span>{format(day.date, "EEE")}</span>
-                  <span>{format(day.date, "d")}</span>
+                  <span>{format(day.date, 'EEE')}</span>
+                  <span>{format(day.date, 'd')}</span>
                 </div>
               );
             })}
           </div>
         </div>
       ))}
-    </ Slider>
-  )
+    </Slider>
+  );
 }

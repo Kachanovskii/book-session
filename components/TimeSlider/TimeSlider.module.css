@@ -1,23 +1,25 @@
 .item {
-    position: relative;
-    padding: 12px 8px;
-    height: 45px;
-    width: 81px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 14px;
-    border-radius: 35px;
-    background-color: var(--color-light);
-    border: 1px solid var(--color-border);
-    cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  padding: 12px 8px;
+  height: 45px;
+  width: 81px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  border-radius: 35px;
+  background-color: var(--color-light);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .active {
-    color: var(--color-text-accent);
-    font-weight: 500;
-    background-color: var(--color-gray-100);
-    border-color: var(--color-gray-100);
+  color: var(--color-text-accent);
+  font-weight: 500;
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-100);
 }

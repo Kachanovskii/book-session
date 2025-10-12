@@ -10,15 +10,15 @@
   backdrop-filter: blur(68px);
 }
 
-@media (max-width: 767px) {
-  .header {
-    display: none;
-  }
-}
-
 .logo {
   color: var(--color-light);
   font-size: 22px;
   line-height: 1;
   font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .header {
+    display: none;
+  }
 }

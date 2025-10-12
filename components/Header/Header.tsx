@@ -1,4 +1,4 @@
-import styles from "./Header.module.css";
+import styles from './Header.module.css';
 
 export default function Header() {
   return (
@@ -7,5 +7,5 @@ export default function Header() {
         <strong className={styles.logo}>6037 Venture Partnership</strong>
       </div>
     </header>
-  )
+  );
 }

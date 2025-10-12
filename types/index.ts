@@ -1,5 +1,5 @@
 export interface ArrowProps extends React.SVGProps<SVGSVGElement> {
-  direction?: "up" | "right" | "down" | "left";
+  direction?: 'up' | 'right' | 'down' | 'left';
   size?: number;
 }
 
@@ -9,7 +9,7 @@ export interface SliderProps<T> {
   onChange?: (index: number) => void;
   renderItem?: (item: T, isActive: boolean, index: number) => React.ReactNode;
   className?: string;
-  scrollStep?: number; 
+  scrollStep?: number;
   children?: React.ReactNode;
 }
 
