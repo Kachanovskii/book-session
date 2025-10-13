@@ -5,7 +5,10 @@ interface Day {
   date: Date;
 }
 
-export default function useAvailableDays(count: number = 42, startDate: Date = new Date()): Day[] {
+export default function useAvailableDays(
+  count: number = 42,
+  startDate: Date = new Date(),
+): Day[] {
   return useMemo(
     () => Array.from({ length: count }, (_, i) => ({
       date: addDays(startDate, i),

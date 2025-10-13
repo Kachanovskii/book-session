@@ -11,9 +11,21 @@ const compat = new FlatCompat({
 });
 
 export default [
-  ...compat.extends('airbnb-base', 'airbnb-typescript', 'next/core-web-vitals', 'next/typescript'),
+  ...compat.extends(
+    'airbnb-base',
+    'airbnb-typescript',
+    'next/core-web-vitals',
+    'next/typescript',
+  ),
   {
-    ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts', '*.config.*'],
+    ignores: [
+      'node_modules/**',
+      '.next/**',
+      'out/**',
+      'build/**',
+      'next-env.d.ts',
+      '*.config.*',
+    ],
   },
   {
     files: ['**/*.{ts,tsx}'],

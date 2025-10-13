@@ -34,16 +34,33 @@ export default function Booking() {
         <Image src="/images/avatar.png" alt="Avatar" width={120} height={120} />
         <div>
           <h3>Book a Session</h3>
-          <p>Choose a date and time that is convenient for you to e-meet your stylist</p>
+          <p>
+            Choose a date and time that is convenient for you to e-meet your
+            stylist
+          </p>
         </div>
       </div>
-      <DateSlider days={days} onSelectDate={setSelectedDate} selectedDate={selectedDate} />
+      <DateSlider
+        days={days}
+        onSelectDate={setSelectedDate}
+        selectedDate={selectedDate}
+      />
       {selectedDate && (
-        <TimeSlider times={times} onSelectTime={setSelectedTime} selectedTime={selectedTime} />
+        <TimeSlider
+          times={times}
+          onSelectTime={setSelectedTime}
+          selectedTime={selectedTime}
+        />
       )}
-      <button className={styles.button} onClick={handleConfirm} disabled={isConfirmDisabled}>
-        Confirm
-      </button>
+      <div className={styles.actions}>
+        <button
+          className={styles.button}
+          onClick={handleConfirm}
+          disabled={isConfirmDisabled}
+        >
+          Confirm
+        </button>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,11 @@
 import { useMemo } from 'react';
 import {
-  eachMinuteOfInterval, endOfDay, format, isBefore, isToday, startOfDay,
+  eachMinuteOfInterval,
+  endOfDay,
+  format,
+  isBefore,
+  isToday,
+  startOfDay,
 } from 'date-fns';
 
 export default function useAvailableTimes(selectedDate: Date | null) {

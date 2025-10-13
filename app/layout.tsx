@@ -30,7 +30,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${poppins.variable} ${kaiseiTokumin.variable} antialiased`}>
+      <body
+        className={`${poppins.variable} ${kaiseiTokumin.variable} antialiased`}
+      >
         <div className={styles.layoutDecor}>
           <Header />
           <main className={styles.mainContent}>{children}</main>

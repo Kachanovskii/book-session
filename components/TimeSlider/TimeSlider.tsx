@@ -5,7 +5,11 @@ import { TimeSliderProps } from '@/types';
 import Slider from '../Slider/Slider';
 import styles from './TimeSlider.module.css';
 
-export default function TimeSlider({ times, selectedTime, onSelectTime }: TimeSliderProps) {
+export default function TimeSlider({
+  times,
+  selectedTime,
+  onSelectTime,
+}: TimeSliderProps) {
   const activeIndex = useMemo(
     () => (selectedTime ? times.findIndex((t) => t === selectedTime) : -1),
     [times, selectedTime],
@@ -17,7 +21,9 @@ export default function TimeSlider({ times, selectedTime, onSelectTime }: TimeSl
       activeIndex={activeIndex}
       onChange={(index) => onSelectTime(times[index])}
       renderItem={(time, isActive) => (
-        <div className={`${styles.item} ${isActive ? styles.active : ''}`}>{time}</div>
+        <div className={`${styles.item} ${isActive ? styles.active : ''}`}>
+          {time}
+        </div>
       )}
       scrollStep={0.6}
     />

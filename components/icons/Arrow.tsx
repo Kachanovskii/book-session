@@ -3,7 +3,11 @@ import clsx from 'clsx';
 import { ArrowProps } from '@/types';
 import styles from './Arrow.module.css';
 
-export default function Arrow({ direction = 'right', size = 24, className }: ArrowProps) {
+export default function Arrow({
+  direction = 'right',
+  size = 24,
+  className,
+}: ArrowProps) {
   return (
     <svg
       className={clsx(styles.arrow, styles[direction], className)}

@@ -28,12 +28,15 @@ export default function Slider<T>({
     setHasOverflow(overflow);
 
     setCanScrollLeft(overflow && el.scrollLeft > 0);
-    setCanScrollRight(overflow && el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+    setCanScrollRight(
+      overflow && el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
+    );
   };
 
   const scrollBy = (direction: 'left' | 'right') => {
     const el = containerRef.current;
     if (!el) return;
+
     const scrollAmount = el.clientWidth * scrollStep;
     el.scrollBy({
       left: direction === 'left' ? -scrollAmount : scrollAmount,
@@ -65,7 +68,9 @@ export default function Slider<T>({
       <button
         type="button"
         onClick={() => scrollBy('left')}
-        className={clsx(styles.arrow, styles.arrowLeft, { [styles.hidden]: !hasOverflow })}
+        className={clsx(styles.arrow, styles.arrowLeft, {
+          [styles.hidden]: !hasOverflow,
+        })}
         aria-label="Scroll left"
         disabled={!canScrollLeft}
       >
@@ -75,14 +80,20 @@ export default function Slider<T>({
         {children
           || items?.map((item, idx) => (
             <div key={idx} onClick={() => onChange?.(idx)}>
-              {renderItem ? renderItem(item, activeIndex === idx, idx) : <div>{String(item)}</div>}
+              {renderItem ? (
+                renderItem(item, activeIndex === idx, idx)
+              ) : (
+                <div>{String(item)}</div>
+              )}
             </div>
           ))}
       </div>
       <button
         type="button"
         onClick={() => scrollBy('right')}
-        className={clsx(styles.arrow, styles.arrowRight, { [styles.hidden]: !hasOverflow })}
+        className={clsx(styles.arrow, styles.arrowRight, {
+          [styles.hidden]: !hasOverflow,
+        })}
         aria-label="Scroll right"
         disabled={!canScrollRight}
       >

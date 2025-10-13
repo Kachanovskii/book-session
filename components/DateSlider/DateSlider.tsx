@@ -6,16 +6,22 @@ import { DateSliderProps, MonthSection } from '@/types';
 import Slider from '../Slider/Slider';
 import styles from './DateSlider.module.css';
 
-export default function DateSlider({ days, selectedDate, onSelectDate }: DateSliderProps) {
+export default function DateSlider({
+  days,
+  selectedDate,
+  onSelectDate,
+}: DateSliderProps) {
   const monthSections = useMemo(
     () => days.reduce<MonthSection[]>((acc, day) => {
       const monthName = format(day.date, 'MMM');
       const section = acc.find((s) => s.month === monthName);
+
       if (section) {
         section.days.push(day);
       } else {
         acc.push({ month: monthName, days: [day] });
       }
+      
       return acc;
     }, []),
     [days],

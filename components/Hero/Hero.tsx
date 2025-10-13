@@ -4,7 +4,10 @@ import { HeroProps } from '@/types';
 import styles from './Hero.module.css';
 
 export default function Hero({
-  title, subtitle, duration, imageSrc,
+  title,
+  subtitle,
+  duration,
+  imageSrc,
 }: HeroProps) {
   return (
     <section className={styles.hero}>
